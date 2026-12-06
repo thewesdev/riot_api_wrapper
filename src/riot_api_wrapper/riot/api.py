@@ -1,0 +1,25 @@
+from httpx import AsyncClient
+
+from riot_api_wrapper.riot.dto.api_type import ApiTypeDto
+from riot_api_wrapper.riot.limits import RiotApiLimits
+from riot_api_wrapper.riot.context import RiotApiContext
+from riot_api_wrapper.riot.wrappers.accounts import AccountsWrapper
+from riot_api_wrapper.riot.wrappers.mastery import MasteryWrapper
+
+class RiotApi:
+    _ctx: RiotApiContext
+    accounts : AccountsWrapper
+    mastery : MasteryWrapper
+
+    def __init__(self, api_key: str | None, api_type: ApiTypeDto = ApiTypeDto.PERSONAL):
+        client = AsyncClient()
+
+        self._ctx = RiotApiContext(
+            api_key=api_key if api_key is not None else '',
+            api_type=api_type,
+            limits=[RiotApiLimits(20, 1), RiotApiLimits(100, 120)] if api_type == ApiTypeDto.PERSONAL else [RiotApiLimits(500, 10), RiotApiLimits(30000, 600)],
+            client=client
+        )
+
+        self.accounts = AccountsWrapper(self._ctx)
+        self.mastery = MasteryWrapper(self._ctx)
