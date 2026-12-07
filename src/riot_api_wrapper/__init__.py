@@ -16,7 +16,8 @@ async def _main() -> None:
     print(f"{account.game_name}#{account.tag_line}")
     print((await client.accounts.get_region_by_game_and_puuid("lol", account.puuid)).value)
     print((await client.mastery.get_total_mastery_score_by_puuid(account.puuid)))
-    print((await client.mastery.get_masteries_by_puuid(account.puuid)))
+    #print((await client.mastery.get_masteries_by_puuid(account.puuid)))
+    print((await client.champion.get_champion_rotation()))
 
 def main() -> None:
     asyncio.run(_main())

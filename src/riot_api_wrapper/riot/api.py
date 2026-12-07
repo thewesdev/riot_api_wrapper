@@ -5,6 +5,7 @@ from riot_api_wrapper.riot.limits import RiotApiLimits
 from riot_api_wrapper.riot.context import RiotApiContext
 from riot_api_wrapper.riot.wrappers.accounts import AccountsWrapper
 from riot_api_wrapper.riot.wrappers.mastery import MasteryWrapper
+from riot_api_wrapper.riot.wrappers.champion import ChampionWrapper
 
 class RiotApi:
     _ctx: RiotApiContext
@@ -23,3 +24,4 @@ class RiotApi:
 
         self.accounts = AccountsWrapper(self._ctx)
         self.mastery = MasteryWrapper(self._ctx)
+        self.champion = ChampionWrapper(self._ctx)
