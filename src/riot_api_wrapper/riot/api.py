@@ -9,8 +9,9 @@ from riot_api_wrapper.riot.wrappers.champion import ChampionWrapper
 
 class RiotApi:
     _ctx: RiotApiContext
-    accounts : AccountsWrapper
-    mastery : MasteryWrapper
+    accounts: AccountsWrapper
+    mastery: MasteryWrapper
+    champion: ChampionWrapper
 
     def __init__(self, api_key: str | None, api_type: ApiTypeDto = ApiTypeDto.PERSONAL):
         client = AsyncClient()
