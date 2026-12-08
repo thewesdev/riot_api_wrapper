@@ -23,6 +23,7 @@ class LeagueWrapper:
     async def get_challenger_league_entries_by_queue(self, queue: QueueType) -> LeagueListDto:
         url = f"{self._base_url}/challengerleagues/by-queue/{queue.value}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return LeagueListDto(
@@ -52,6 +53,7 @@ class LeagueWrapper:
     async def get_league_entries_by_puuid(self, puuid: str) -> list[LeagueEntryDto]:
         url = f"{self._base_url}/entries/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return [LeagueEntryDto(
@@ -79,6 +81,7 @@ class LeagueWrapper:
     async def get_league_entries(self, queue: QueueType, tier: Tier, division: Division, page: int = 1) -> list[LeagueEntryDto]:
         url = f"{self._base_url}/entries/{queue.value}/{tier.value}/{division.value}?page={page}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return [LeagueEntryDto(
@@ -106,6 +109,7 @@ class LeagueWrapper:
     async def get_grandmaster_league_entries_by_queue(self, queue: QueueType) -> LeagueListDto:
         url = f"{self._base_url}/grandmasterleagues/by-queue/{queue.value}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return LeagueListDto(
@@ -135,6 +139,7 @@ class LeagueWrapper:
     async def get_master_league_entries_by_queue(self, queue: QueueType) -> LeagueListDto:
         url = f"{self._base_url}/masterleagues/by-queue/{queue.value}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return LeagueListDto(

@@ -18,6 +18,7 @@ class AccountsWrapper:
     async def get_account_by_puuid(self, puuid: str) -> AccountDto:
         url = f"{self._base_url}/accounts/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return AccountDto(
@@ -29,6 +30,7 @@ class AccountsWrapper:
     async def get_account_by_riot_id(self, game_name: str, tag_line: str) -> AccountDto:
         url = f"{self._base_url}/accounts/by-riot-id/{game_name}/{tag_line}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         print(data)
@@ -42,6 +44,7 @@ class AccountsWrapper:
     async def get_region_by_game_and_puuid(self, game: str, puuid: str) -> AccountRegion:
         url = f"{self._base_url}/region/by-game/{game}/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return AccountRegion(AccountPlatform(data["region"]).region)

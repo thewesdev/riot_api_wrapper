@@ -22,6 +22,7 @@ class LeagueExpWrapper:
     async def get_league_entries(self, queue: QueueType, tier: Tier, division: Division, page: int = 1):
         url = f"{self._base_url}/entries/{queue.value}/{tier.value}/{division.value}?page={page}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return [LeagueEntryDto(

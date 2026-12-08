@@ -19,6 +19,7 @@ class ClashWrapper:
     async def get_active_players_by_puuid(self, puuid: str) -> list[PlayerDto]:
         url = f"{self._base_url}/players/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return [PlayerDto(
@@ -31,6 +32,7 @@ class ClashWrapper:
     async def get_player_team_by_team_id(self, team_id: str) -> TeamDto:
         url = f"{self._base_url}/teams/{team_id}"
         res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return TeamDto(
@@ -52,6 +54,7 @@ class ClashWrapper:
     async def get_tournaments(self) -> list[TournamentDto]:
         url = f"{self._base_url}/tournaments"
         res = await self._ctx.client.get(url, headers= self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return [TournamentDto(
@@ -70,6 +73,7 @@ class ClashWrapper:
     async def get_tournaments_by_team_id(self, team_id: str) -> TournamentDto:
         url = f"{self._base_url}/tournaments/{team_id}"
         res = await self._ctx.client.get(url, headers= self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return TournamentDto(
@@ -88,6 +92,7 @@ class ClashWrapper:
     async def get_tournaments_by_tournament_id(self, tournament_id: str) -> TournamentDto:
         url = f"{self._base_url}/tournaments/{tournament_id}"
         res = await self._ctx.client.get(url, headers= self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return TournamentDto(

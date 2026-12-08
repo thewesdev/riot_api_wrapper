@@ -12,6 +12,7 @@ class ChampionWrapper:
     
     async def get_champion_rotation(self) -> ChampionInfoDto:
         res = await self._ctx.client.get(self._url, headers=self._headers)
+        res.raise_for_status()
         data = res.json()
 
         return ChampionInfoDto(
