@@ -18,6 +18,8 @@ async def _main() -> None:
     print((await client.mastery.get_total_mastery_score_by_puuid(account.puuid)))
     #print((await client.mastery.get_masteries_by_puuid(account.puuid)))
     print((await client.champion.get_champion_rotation()))
+    print((await client.clash.get_active_players_by_puuid(account.puuid)))
+    print((await client.clash.get_tournaments()))
 
 def main() -> None:
     asyncio.run(_main())
