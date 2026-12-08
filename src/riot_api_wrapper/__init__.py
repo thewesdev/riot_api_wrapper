@@ -21,10 +21,15 @@ async def _main() -> None:
     print((await client.accounts.get_region_by_game_and_puuid("lol", account.puuid)).value)
     print((await client.mastery.get_total_mastery_score_by_puuid(account.puuid)))
     #print((await client.mastery.get_masteries_by_puuid(account.puuid)))
-    print((await client.champion.get_champion_rotation()))
-    print((await client.clash.get_active_players_by_puuid(account.puuid)))
-    print((await client.clash.get_tournaments()))
+    #print((await client.champion.get_champion_rotation()))
+    #print((await client.clash.get_active_players_by_puuid(account.puuid)))
+    #print((await client.clash.get_tournaments()))
     print((await client.league_exp.get_league_entries(QueueType.RANKED_SOLO_5X5, Tier.IRON, Division.IV)))
+    print((await client.league.get_challenger_league_entries_by_queue(QueueType.RANKED_SOLO_5X5)))
+    print((await client.league.get_grandmaster_league_entries_by_queue(QueueType.RANKED_SOLO_5X5)))
+    print((await client.league.get_master_league_entries_by_queue(QueueType.RANKED_SOLO_5X5)))
+    print((await client.league.get_league_entries(QueueType.RANKED_SOLO_5X5, Tier.IRON, Division.IV)))
+    print((await client.league.get_league_entries_by_puuid(account.puuid)))
 
 def main() -> None:
     asyncio.run(_main())

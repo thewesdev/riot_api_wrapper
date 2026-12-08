@@ -31,3 +31,4 @@ class RiotApi:
         self.champion = ChampionWrapper(self._ctx)
         self.clash = ClashWrapper(self._ctx)
         self.league_exp = LeagueExpWrapper(self._ctx)
+        self.league = LeagueWrapper(self._ctx)
