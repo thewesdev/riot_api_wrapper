@@ -1,18 +1,8 @@
 from dataclasses import dataclass
 from enum import Enum
 
-class Position(str, Enum):
-    UNSELECTED = "UNSELECTED"
-    FILL = "FILL"
-    TOP = "TOP"
-    JUNGLE = "JUNGLE"
-    MID = "MID"
-    BOTTOM = "BOTTOM"
-    UTILITY = "UTILITY"
-
-class Role(str, Enum):
-    CAPTAIN = "CAPTAIN"
-    MEMBER = "MEMBER"
+from riot_api_wrapper.riot.enums.position import Position
+from riot_api_wrapper.riot.enums.role import Role
 
 @dataclass(frozen = True, slots = True)
 class PlayerDto:

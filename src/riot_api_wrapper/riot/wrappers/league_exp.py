@@ -1,12 +1,10 @@
-
-
 from riot_api_wrapper.riot.context import RiotApiContext
-from riot_api_wrapper.riot.dto.account_platform import AccountPlatformDto
-from riot_api_wrapper.riot.dto.division import Division
+from riot_api_wrapper.riot.enums.account_platform import AccountPlatformDto
+from riot_api_wrapper.riot.enums.division import Division
 from riot_api_wrapper.riot.dto.league_entry import LeagueEntryDto
 from riot_api_wrapper.riot.dto.mini_series import MiniSeriesDto
-from riot_api_wrapper.riot.dto.queue_type import QueueType
-from riot_api_wrapper.riot.dto.tier import Tier
+from riot_api_wrapper.riot.enums.queue_type import QueueType
+from riot_api_wrapper.riot.enums.tier import Tier
 
 
 class LeagueExpWrapper:
