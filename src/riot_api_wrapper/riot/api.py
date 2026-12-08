@@ -1,6 +1,6 @@
 from httpx import AsyncClient
 
-from riot_api_wrapper.riot.dto.api_type import ApiTypeDto
+from riot_api_wrapper.riot.enums.api_type import ApiTypeDto
 from riot_api_wrapper.riot.limits import RiotApiLimits
 from riot_api_wrapper.riot.context import RiotApiContext
 from riot_api_wrapper.riot.wrappers.accounts import AccountsWrapper

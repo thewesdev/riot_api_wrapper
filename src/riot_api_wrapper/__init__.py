@@ -1,10 +1,10 @@
 import asyncio
 
-from riot_api_wrapper.riot.dto.division import Division
-from riot_api_wrapper.riot.dto.queue_type import QueueType
-from riot_api_wrapper.riot.dto.tier import Tier
+from riot_api_wrapper.riot.enums.division import Division
+from riot_api_wrapper.riot.enums.queue_type import QueueType
+from riot_api_wrapper.riot.enums.tier import Tier
 
-from .riot.dto.api_type import ApiTypeDto
+from .riot.enums.api_type import ApiTypeDto
 from .riot.api import RiotApi
 
 from os import getenv

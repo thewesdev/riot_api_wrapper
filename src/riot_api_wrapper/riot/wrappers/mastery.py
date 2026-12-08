@@ -1,7 +1,7 @@
 import httpx
 
 from riot_api_wrapper.riot.context import RiotApiContext
-from riot_api_wrapper.riot.dto.account_platform import AccountPlatformDto
+from riot_api_wrapper.riot.enums.account_platform import AccountPlatformDto
 from riot_api_wrapper.riot.dto.champion_mastery import ChampionMasteryDto, NextSeasonMilestoneDto, RewardConfigDto 
 
 class MasteryWrapper:

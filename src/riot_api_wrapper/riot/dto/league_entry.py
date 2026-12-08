@@ -1,8 +1,8 @@
 from dataclasses import dataclass, field
 
 from riot_api_wrapper.riot.dto.mini_series import MiniSeriesDto
-from riot_api_wrapper.riot.dto.queue_type import QueueType
-from riot_api_wrapper.riot.dto.tier import Tier
+from riot_api_wrapper.riot.enums.queue_type import QueueType
+from riot_api_wrapper.riot.enums.tier import Tier
 
 @dataclass(frozen=True, slots=True)
 class LeagueEntryDto:
