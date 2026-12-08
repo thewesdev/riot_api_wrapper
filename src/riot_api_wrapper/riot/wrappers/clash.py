@@ -1,5 +1,5 @@
 from riot_api_wrapper.riot.context import RiotApiContext
-from riot_api_wrapper.riot.enums.account_platform import AccountPlatformDto
+from riot_api_wrapper.riot.enums.account_platform import AccountPlatform
 from riot_api_wrapper.riot.dto.player import PlayerDto, Position, Role
 from riot_api_wrapper.riot.dto.team import TeamDto
 from riot_api_wrapper.riot.dto.tournament import TournamentDto, TournamentPhaseDto
@@ -7,10 +7,10 @@ from riot_api_wrapper.riot.dto.tournament import TournamentDto, TournamentPhaseD
 class ClashWrapper:
     _base_url: str
     _headers: dict[str, str] = {"X-Riot-Token": ''}
-    _platform: AccountPlatformDto
+    _platform: AccountPlatform
     _ctx: RiotApiContext
 
-    def __init__(self, ctx: RiotApiContext, platform: AccountPlatformDto = AccountPlatformDto.BR1):
+    def __init__(self, ctx: RiotApiContext, platform: AccountPlatform = AccountPlatform.BR1):
         self._platform = platform
         self._base_url = f"https://{platform.value}.api.riotgames.com/lol/clash/v1"
         self._headers = {"X-Riot-Token": ctx.api_key}

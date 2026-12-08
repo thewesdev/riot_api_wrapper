@@ -1,16 +1,16 @@
 import httpx
 
 from riot_api_wrapper.riot.context import RiotApiContext
-from riot_api_wrapper.riot.enums.account_platform import AccountPlatformDto
+from riot_api_wrapper.riot.enums.account_platform import AccountPlatform
 from riot_api_wrapper.riot.dto.champion_mastery import ChampionMasteryDto, NextSeasonMilestoneDto, RewardConfigDto 
 
 class MasteryWrapper:
     _base_url: str
     _headers: dict[str, str] = {"X-Riot-Token": ''}
-    _platform: AccountPlatformDto
+    _platform: AccountPlatform
     _ctx: RiotApiContext
 
-    def __init__(self, ctx: RiotApiContext, platform: AccountPlatformDto = AccountPlatformDto.BR1):
+    def __init__(self, ctx: RiotApiContext, platform: AccountPlatform = AccountPlatform.BR1):
         self._ctx = ctx
         self._platform = platform
         self._base_url = f"https://{platform.value}.api.riotgames.com/lol/champion-mastery/v4"

@@ -1,6 +1,6 @@
 from enum import Enum
 
-class AccountRegionDto(str, Enum):
+class AccountRegion(str, Enum):
     AMERICAS = "americas"
     EUROPE = "europe"
     ASIA = "asia"

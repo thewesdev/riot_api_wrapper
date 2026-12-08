@@ -1,5 +1,5 @@
 from enum import Enum
 
-class ApiTypeDto(str, Enum):
+class ApiType(str, Enum):
     PERSONAL = "personal"
     PROD = "prod"

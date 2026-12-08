@@ -4,7 +4,7 @@ from riot_api_wrapper.riot.enums.division import Division
 from riot_api_wrapper.riot.enums.queue_type import QueueType
 from riot_api_wrapper.riot.enums.tier import Tier
 
-from .riot.enums.api_type import ApiTypeDto
+from .riot.enums.api_type import ApiType
 from .riot.api import RiotApi
 
 from os import getenv
@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-client = RiotApi(getenv("RIOT_API_KEY"), ApiTypeDto.PERSONAL)
+client = RiotApi(getenv("RIOT_API_KEY"), ApiType.PERSONAL)
 
 async def _main() -> None:
     account = (await client.accounts.get_account_by_riot_id("condecalvula", "vampr"))

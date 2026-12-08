@@ -1,8 +1,8 @@
 import httpx
 
 from riot_api_wrapper.riot.dto.account import AccountDto
-from riot_api_wrapper.riot.enums.account_platform import AccountPlatformDto
-from riot_api_wrapper.riot.enums.account_region import AccountRegionDto
+from riot_api_wrapper.riot.enums.account_platform import AccountPlatform
+from riot_api_wrapper.riot.enums.account_region import AccountRegion
 from riot_api_wrapper.riot.api import RiotApiContext
 
 class AccountsWrapper:
@@ -10,7 +10,7 @@ class AccountsWrapper:
     _headers: dict[str, str] = {"X-Riot-Token": ''}
     _ctx: RiotApiContext
 
-    def __init__(self, ctx: RiotApiContext, region: AccountRegionDto = AccountRegionDto.AMERICAS):
+    def __init__(self, ctx: RiotApiContext, region: AccountRegion = AccountRegion.AMERICAS):
         self._ctx = ctx
         self._base_url = f"https://{region.value}.api.riotgames.com/riot/account/v1"
         self._headers = {"X-Riot-Token": ctx.api_key}
@@ -39,9 +39,9 @@ class AccountsWrapper:
             tag_line=data["tagLine"]
         )
 
-    async def get_region_by_game_and_puuid(self, game: str, puuid: str) -> AccountRegionDto:
+    async def get_region_by_game_and_puuid(self, game: str, puuid: str) -> AccountRegion:
         url = f"{self._base_url}/region/by-game/{game}/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
         data = res.json()
 
-        return AccountRegionDto(AccountPlatformDto(data["region"]).region)
+        return AccountRegion(AccountPlatform(data["region"]).region)

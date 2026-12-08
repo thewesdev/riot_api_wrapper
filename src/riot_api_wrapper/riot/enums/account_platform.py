@@ -1,8 +1,8 @@
 from enum import Enum
 
-from riot_api_wrapper.riot.enums.account_region import AccountRegionDto
+from riot_api_wrapper.riot.enums.account_region import AccountRegion
 
-class AccountPlatformDto(str, Enum):
+class AccountPlatform(str, Enum):
     BR1 = "br1"
     EUN1 = "eun1"
     EUW1 = "euw1"
@@ -21,7 +21,7 @@ class AccountPlatformDto(str, Enum):
     VN2 = "vn2"
 
     @property
-    def region(self) -> AccountRegionDto:
+    def region(self) -> AccountRegion:
         return _PLATFORM_TO_REGION[self]
 
     @property
@@ -29,20 +29,20 @@ class AccountPlatformDto(str, Enum):
         return f"{self.value}.api.riotgames.com"
 
 _PLATFORM_TO_REGION = {
-    AccountPlatformDto.NA1: AccountRegionDto.AMERICAS,
-    AccountPlatformDto.BR1: AccountRegionDto.AMERICAS,
-    AccountPlatformDto.LA1: AccountRegionDto.AMERICAS,
-    AccountPlatformDto.LA2: AccountRegionDto.AMERICAS,
-    AccountPlatformDto.OC1: AccountRegionDto.SEA,
-    AccountPlatformDto.KR: AccountRegionDto.ASIA,
-    AccountPlatformDto.JP1: AccountRegionDto.ASIA,
-    AccountPlatformDto.EUN1: AccountRegionDto.EUROPE,
-    AccountPlatformDto.EUW1: AccountRegionDto.EUROPE,
-    AccountPlatformDto.TR1: AccountRegionDto.EUROPE,
-    AccountPlatformDto.RU: AccountRegionDto.EUROPE,
-    AccountPlatformDto.PH2: AccountRegionDto.SEA,
-    AccountPlatformDto.SG2: AccountRegionDto.SEA,
-    AccountPlatformDto.TH2: AccountRegionDto.SEA,
-    AccountPlatformDto.TW2: AccountRegionDto.SEA,
-    AccountPlatformDto.VN2: AccountRegionDto.SEA
+    AccountPlatform.NA1: AccountRegion.AMERICAS,
+    AccountPlatform.BR1: AccountRegion.AMERICAS,
+    AccountPlatform.LA1: AccountRegion.AMERICAS,
+    AccountPlatform.LA2: AccountRegion.AMERICAS,
+    AccountPlatform.OC1: AccountRegion.SEA,
+    AccountPlatform.KR: AccountRegion.ASIA,
+    AccountPlatform.JP1: AccountRegion.ASIA,
+    AccountPlatform.EUN1: AccountRegion.EUROPE,
+    AccountPlatform.EUW1: AccountRegion.EUROPE,
+    AccountPlatform.TR1: AccountRegion.EUROPE,
+    AccountPlatform.RU: AccountRegion.EUROPE,
+    AccountPlatform.PH2: AccountRegion.SEA,
+    AccountPlatform.SG2: AccountRegion.SEA,
+    AccountPlatform.TH2: AccountRegion.SEA,
+    AccountPlatform.TW2: AccountRegion.SEA,
+    AccountPlatform.VN2: AccountRegion.SEA
 }
