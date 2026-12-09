@@ -1,8 +1,8 @@
 import httpx
 
 from riot_api_wrapper.riot.dto.account import AccountDto
-from riot_api_wrapper.riot.enums.account_platform import AccountPlatform
-from riot_api_wrapper.riot.enums.account_region import AccountRegion
+from riot_api_wrapper.riot.enums.account.platform import AccountPlatform
+from riot_api_wrapper.riot.enums.account.region import AccountRegion
 from riot_api_wrapper.riot.api import RiotApiContext
 
 class AccountsWrapper:

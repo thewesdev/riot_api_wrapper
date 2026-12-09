@@ -1,4 +1,4 @@
-from riot_api_wrapper.riot.dto.league_item import LeagueItemDto
+from riot_api_wrapper.riot.dto.league.item import LeagueItemDto
 from riot_api_wrapper.riot.dto.model import DtoModel
 from riot_api_wrapper.riot.enums.queue_type import QueueType
 from riot_api_wrapper.riot.enums.tier import Tier

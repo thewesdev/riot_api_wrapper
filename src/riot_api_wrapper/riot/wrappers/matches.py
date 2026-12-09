@@ -2,7 +2,7 @@ from riot_api_wrapper.riot.context import RiotApiContext
 from riot_api_wrapper.riot.dto.match.match import MatchDto
 from riot_api_wrapper.riot.dto.match.replay import ReplayDto
 from riot_api_wrapper.riot.dto.match.timeline import TimelineDto
-from riot_api_wrapper.riot.enums.account_region import AccountRegion
+from riot_api_wrapper.riot.enums.account.region import AccountRegion
 from riot_api_wrapper.riot.enums.match_type import MatchType
 
 class MatchWrapper:

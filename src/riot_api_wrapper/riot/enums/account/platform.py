@@ -1,6 +1,6 @@
 from enum import Enum
 
-from riot_api_wrapper.riot.enums.account_region import AccountRegion
+from riot_api_wrapper.riot.enums.account.region import AccountRegion
 
 class AccountPlatform(str, Enum):
     BR1 = "br1"

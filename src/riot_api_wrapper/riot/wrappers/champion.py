@@ -1,5 +1,5 @@
 from riot_api_wrapper.riot.context import RiotApiContext
-from riot_api_wrapper.riot.dto.champion_info import ChampionInfoDto
+from riot_api_wrapper.riot.dto.champion.info import ChampionInfoDto
 
 class ChampionWrapper:
     _url: str = "https://br1.api.riotgames.com/lol/platform/v3/champion-rotations"
