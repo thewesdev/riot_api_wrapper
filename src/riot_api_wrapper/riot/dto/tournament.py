@@ -1,16 +1,14 @@
-from dataclasses import dataclass, field
+from riot_api_wrapper.riot.dto.model import DtoModel
 
-@dataclass(frozen=True, slots=True)
-class TournamentPhaseDto:
+class TournamentPhaseDto(DtoModel):
     id: int = 0
     registration_time: int = 0
     start_time: int = 0
     cancelled: bool = False
 
-@dataclass(frozen=True, slots=True)
-class TournamentDto:
+class TournamentDto(DtoModel):
     id: int = 0
     theme_id: int = 0
     name_key: str = ''
     name_key_secondary: str = ''
-    schedule: list[TournamentPhaseDto] = field(default_factory=list)
+    schedule: list[TournamentPhaseDto] = []

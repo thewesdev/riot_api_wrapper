@@ -22,34 +22,14 @@ class ClashWrapper:
         res.raise_for_status()
         data = res.json()
 
-        return [PlayerDto(
-            puuid=player["puuid"],
-            team_id=player["teamId"],
-            position=player["position"],
-            role=player["role"]
-        ) for player in data]
+        return [PlayerDto.model_validate(player) for player in data]
 
     async def get_player_team_by_team_id(self, team_id: str) -> TeamDto:
         url = f"{self._base_url}/teams/{team_id}"
         res = await self._ctx.client.get(url, headers=self._headers)
         res.raise_for_status()
-        data = res.json()
 
-        return TeamDto(
-            id=data["id"],
-            tournament_id=data["id"],
-            name=data["name"],
-            icon_id=data["icon_id"],
-            tier=data["tier"],
-            captain=data["captain"],
-            abbreviation=data["abbreviation"],
-            players=[PlayerDto(
-                puuid=player["puuid"],
-                team_id=player["teamId"],
-                position=Position(player["position"]),
-                role=Role(player["role"])
-            ) for player in data["players"]]
-        )
+        return TeamDto.model_validate(res.json())
 
     async def get_tournaments(self) -> list[TournamentDto]:
         url = f"{self._base_url}/tournaments"
@@ -57,53 +37,18 @@ class ClashWrapper:
         res.raise_for_status()
         data = res.json()
 
-        return [TournamentDto(
-            id=tournament["id"],
-            theme_id=tournament["themeId"],
-            name_key=tournament["nameKey"],
-            name_key_secondary=tournament["namekeySecondary"],
-            schedule=[TournamentPhaseDto(
-                id=tournament_phase["id"],
-                registration_time=tournament_phase["registrationTime"],
-                start_time=tournament_phase["startTime"],
-                cancelled=tournament_phase["cancelled"]
-            ) for tournament_phase in tournament["schedule"]]
-        ) for tournament in data]
+        return [TournamentDto.model_validate(tournament) for tournament in data]
 
     async def get_tournaments_by_team_id(self, team_id: str) -> TournamentDto:
         url = f"{self._base_url}/tournaments/{team_id}"
         res = await self._ctx.client.get(url, headers= self._headers)
         res.raise_for_status()
-        data = res.json()
 
-        return TournamentDto(
-            id=data["id"],
-            theme_id=data["themeId"],
-            name_key=data["nameKey"],
-            name_key_secondary=data["namekeySecondary"],
-            schedule=[TournamentPhaseDto(
-                id=tournament_phase["id"],
-                registration_time=tournament_phase["registrationTime"],
-                start_time=tournament_phase["startTime"],
-                cancelled=tournament_phase["cancelled"]
-            )for tournament_phase in data["schedule"]]
-        )
+        return TournamentDto.model_validate(res.json())
 
     async def get_tournaments_by_tournament_id(self, tournament_id: str) -> TournamentDto:
         url = f"{self._base_url}/tournaments/{tournament_id}"
         res = await self._ctx.client.get(url, headers= self._headers)
         res.raise_for_status()
-        data = res.json()
 
-        return TournamentDto(
-            id=data["id"],
-            theme_id=data["themeId"],
-            name_key=data["nameKey"],
-            name_key_secondary=data["namekeySecondary"],
-            schedule=[TournamentPhaseDto(
-                id=tournament_phase["id"],
-                registration_time=tournament_phase["registrationTime"],
-                start_time=tournament_phase["startTime"],
-                cancelled=tournament_phase["cancelled"]
-            )for tournament_phase in data["schedule"]]
-        )
+        return TournamentDto.model_validate(res.json())

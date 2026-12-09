@@ -1,7 +1,6 @@
-from dataclasses import dataclass
+from riot_api_wrapper.riot.dto.model import DtoModel
 
-@dataclass(frozen=True, slots=True)
-class MiniSeriesDto:
+class MiniSeriesDto(DtoModel):
     losses: int = 0
     progress: str = ''
     target: int = 0

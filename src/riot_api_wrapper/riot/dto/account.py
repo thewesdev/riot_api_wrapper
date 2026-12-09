@@ -1,7 +1,6 @@
-from dataclasses import dataclass
+from riot_api_wrapper.riot.dto.model import DtoModel
 
-@dataclass(frozen=True, slots=True)
-class AccountDto:
+class AccountDto(DtoModel):
     puuid: str = ''
     game_name: str = ''
     tag_line: str = ''

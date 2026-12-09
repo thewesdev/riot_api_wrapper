@@ -1,9 +1,7 @@
-from dataclasses import dataclass, field
-
+from riot_api_wrapper.riot.dto.model import DtoModel
 from riot_api_wrapper.riot.dto.player import PlayerDto
 
-@dataclass(frozen=True, slots=True)
-class TeamDto:
+class TeamDto(DtoModel):
     id: str = ''
     tournament_id: int = 0
     name: str = ''
@@ -11,4 +9,4 @@ class TeamDto:
     tier: int = 0
     captain: str = ''
     abbreviation: str = ''
-    players: list[PlayerDto] = field(default_factory=list)
+    players: list[PlayerDto] = []

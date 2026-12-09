@@ -1,11 +1,11 @@
-from dataclasses import dataclass, field
+from pydantic import Field
 
 from riot_api_wrapper.riot.dto.mini_series import MiniSeriesDto
+from riot_api_wrapper.riot.dto.model import DtoModel
 from riot_api_wrapper.riot.enums.queue_type import QueueType
 from riot_api_wrapper.riot.enums.tier import Tier
 
-@dataclass(frozen=True, slots=True)
-class LeagueEntryDto:
+class LeagueEntryDto(DtoModel):
     league_id: str = ''
     summoner_id: str = ''
     puuid: str = ''
@@ -19,4 +19,4 @@ class LeagueEntryDto:
     veteran: bool = False
     fresh_blood: bool = False
     inactive: bool = False
-    mini_series: MiniSeriesDto = field(default_factory=MiniSeriesDto)
+    mini_series: MiniSeriesDto = Field(default_factory=MiniSeriesDto)

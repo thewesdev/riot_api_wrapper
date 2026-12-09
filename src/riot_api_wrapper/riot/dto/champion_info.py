@@ -1,6 +1,5 @@
-from dataclasses import dataclass, field
+from riot_api_wrapper.riot.dto.model import DtoModel
 
-@dataclass(frozen=True, slots=True)
-class ChampionInfoDto:
-    new_player: list[int] = field(default_factory=list)
-    sr: list[int] = field(default_factory=list)
+class ChampionInfoDto(DtoModel):
+    new_player: list[int] = []
+    sr: list[int] = []

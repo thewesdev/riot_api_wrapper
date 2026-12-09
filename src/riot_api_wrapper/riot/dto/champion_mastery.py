@@ -1,30 +1,27 @@
-from dataclasses import dataclass, field
+from riot_api_wrapper.riot.dto.model import DtoModel
 
-@dataclass(frozen=True, slots=True)
-class RewardConfigDto:
-    rewardValue: str = ''
-    rewardType: str = ''
-    maximumReward: int = 0
+class RewardConfigDto(DtoModel):
+    reward_value: str = ''
+    reward_type: str = ''
+    maximum_reward: int = 0
 
-@dataclass(frozen=True, slots=True)
-class NextSeasonMilestoneDto:
-    requireGradeCounts: object = None
-    rewardMarks: int = 0
+class NextSeasonMilestoneDto(DtoModel):
+    require_grade_counts: object = None
+    reward_marks: int = 0
     bonus: bool = False
-    rewardConfig: RewardConfigDto | None = None
+    reward_config: RewardConfigDto | None = None
 
-@dataclass(frozen=True, slots=True)
-class ChampionMasteryDto:
+class ChampionMasteryDto(DtoModel):
     puuid: str = ''
-    championPointsUntilNextLevel: int = 0
-    chestGranted: bool | None = None
-    championId: int = 0
-    lastPlayTime: int = 0
-    championLevel: int = 0
-    championPoints: int = 0
-    championPointsSinceLastLevel: int = 0
-    markRequiredForNextLevel: int = 0
-    championSeasonMilestone: int = 0
-    nextSeasonMilestone: NextSeasonMilestoneDto | None = None
-    tokensEarned: int = 0
-    milestoneGrades: list[str] = field(default_factory=list)
+    champion_points_until_next_level: int = 0
+    chest_granted: bool | None = None
+    champion_id: int = 0
+    last_play_time: int = 0
+    champion_level: int = 0
+    champion_points: int = 0
+    champion_points_since_last_level: int = 0
+    mark_required_for_next_level: int = 0
+    champion_season_milestone: int = 0
+    next_season_milestone: NextSeasonMilestoneDto | None = None
+    tokens_rarned: int = 0
+    milestone_grades: list[str] = []
