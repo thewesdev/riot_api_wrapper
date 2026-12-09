@@ -9,6 +9,7 @@ from riot_api_wrapper.riot.wrappers.league_exp import LeagueExpWrapper
 from riot_api_wrapper.riot.wrappers.mastery import MasteryWrapper
 from riot_api_wrapper.riot.wrappers.champion import ChampionWrapper
 from riot_api_wrapper.riot.wrappers.clash import ClashWrapper
+from riot_api_wrapper.riot.wrappers.matches import MatchWrapper
 
 class RiotApi:
     _ctx: RiotApiContext
@@ -32,3 +33,4 @@ class RiotApi:
         self.clash = ClashWrapper(self._ctx)
         self.league_exp = LeagueExpWrapper(self._ctx)
         self.league = LeagueWrapper(self._ctx)
+        self.match = MatchWrapper(self._ctx)
