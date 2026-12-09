@@ -4,6 +4,7 @@ from riot_api_wrapper.riot.dto.account import AccountDto
 from riot_api_wrapper.riot.enums.account.platform import AccountPlatform
 from riot_api_wrapper.riot.enums.account.region import AccountRegion
 from riot_api_wrapper.riot.api import RiotApiContext
+from riot_api_wrapper.riot.enums.game import Game
 
 class AccountsWrapper:
     _base_url: str
@@ -29,8 +30,8 @@ class AccountsWrapper:
 
         return AccountDto.model_validate(res.json())
 
-    async def get_region_by_game_and_puuid(self, game: str, puuid: str) -> AccountRegion:
-        url = f"{self._base_url}/region/by-game/{game}/by-puuid/{puuid}"
+    async def get_region_by_game_and_puuid(self, puuid: str, game: Game = Game.LOL) -> AccountRegion:
+        url = f"{self._base_url}/region/by-game/{game.value}/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
         res.raise_for_status()
         data = res.json()
