@@ -1,6 +1,6 @@
 from riot_api_wrapper.riot.context import RiotApiContext
 from riot_api_wrapper.riot.enums.account.platform import AccountPlatform
-from riot_api_wrapper.riot.dto.player import PlayerDto, Position, Role
+from riot_api_wrapper.riot.dto.player.player import PlayerDto, Position, Role
 from riot_api_wrapper.riot.dto.team import TeamDto
 from riot_api_wrapper.riot.dto.tournament import TournamentDto, TournamentPhaseDto
 

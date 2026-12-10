@@ -4,6 +4,7 @@ from riot_api_wrapper.riot.enums.api_type import ApiType
 from riot_api_wrapper.riot.limits import RiotApiLimits
 from riot_api_wrapper.riot.context import RiotApiContext
 from riot_api_wrapper.riot.wrappers.accounts import AccountsWrapper
+from riot_api_wrapper.riot.wrappers.challenges import ChallengesWrapper
 from riot_api_wrapper.riot.wrappers.league import LeagueWrapper
 from riot_api_wrapper.riot.wrappers.league_exp import LeagueExpWrapper
 from riot_api_wrapper.riot.wrappers.mastery import MasteryWrapper
@@ -34,3 +35,4 @@ class RiotApi:
         self.league_exp = LeagueExpWrapper(self._ctx)
         self.league = LeagueWrapper(self._ctx)
         self.match = MatchWrapper(self._ctx)
+        self.challenges = ChallengesWrapper(self._ctx)

@@ -1,5 +1,5 @@
 from riot_api_wrapper.riot.dto.model import DtoModel
-from riot_api_wrapper.riot.dto.player import PlayerDto
+from riot_api_wrapper.riot.dto.player.player import PlayerDto
 
 class TeamDto(DtoModel):
     id: str = ''

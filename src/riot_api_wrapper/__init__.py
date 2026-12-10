@@ -1,8 +1,10 @@
 import asyncio
 
 from riot_api_wrapper.riot.enums.division import Division
+from riot_api_wrapper.riot.enums.level import Level
 from riot_api_wrapper.riot.enums.queue_type import QueueType
 from riot_api_wrapper.riot.enums.tier import Tier
+from riot_api_wrapper.riot.enums.game import Game
 
 from .riot.enums.api_type import ApiType
 from .riot.api import RiotApi
@@ -53,6 +55,14 @@ async def _main() -> None:
     # matches
     for id in matches_id:
         print((await client.match.get_match_by_match_id(id)).model_dump_json(indent=2))
+
+    # challenges
+    print((await client.challenges.get_challenge_configs()))
+    print((await client.challenges.get_challenge_percentiles()))
+    print(await client.challenges.get_challenge_by_challenge_id(0))
+    print(await client.challenges.get_leaderboard_by_level(0, Level.MASTER))
+    print(await client.challenges.get_challenge_percentiles_by_challenge_id(0))
+    print(await client.challenges.get_player_info_by_puuid(account.puuid))
 
 def main() -> None:
     asyncio.run(_main())
