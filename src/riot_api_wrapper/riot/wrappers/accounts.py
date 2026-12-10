@@ -1,6 +1,7 @@
 import httpx
 
 from riot_api_wrapper.riot.dto.account import AccountDto
+from riot_api_wrapper.riot.dto.active_shard import ActiveShardDto
 from riot_api_wrapper.riot.enums.account.platform import AccountPlatform
 from riot_api_wrapper.riot.enums.account.region import AccountRegion
 from riot_api_wrapper.riot.api import RiotApiContext
@@ -39,6 +40,9 @@ class AccountsWrapper:
         return AccountDto()
 
     async def get_region_by_game_and_puuid(self, puuid: str, game: Game = Game.LOL) -> AccountRegion:
+        if Game not in (Game.LOL, Game.TFT):
+            raise ValueError("lol or tft")
+
         url = f"{self._base_url}/region/by-game/{game.value}/by-puuid/{puuid}"
         res = await self._ctx.client.get(url, headers=self._headers)
         res.raise_for_status()
@@ -46,9 +50,15 @@ class AccountsWrapper:
 
         return AccountRegion(AccountPlatform(data["region"]).region)
 
-    #TODO: to implement get_active_shard_by_game_and_puuid
-    async def get_active_shard_by_game_and_puuid(self, game, puuid: str):
-        pass
+    async def get_active_shard_by_game_and_puuid(self, puuid: str, game: Game = Game.VAL) -> ActiveShardDto:
+        if Game not in (Game.VAL, Game.LOR, Game.TWO_XKO):
+            raise ValueError("val, lor or 2xko")
+
+        url = f"{self._base_url}/active-shards/by-game/{game.value}/by-puuid/{puuid}"
+        res = await self._ctx.client.get(url, headers=self._headers)
+        res.raise_for_status()
+
+        return ActiveShardDto.model_validate(res.json())
 
     #TODO: to implement get_account_by_auth_token
     async def get_account_by_auth_token(self, authorization: str) -> AccountDto:
