@@ -40,7 +40,7 @@ class AccountsWrapper:
         return AccountDto()
 
     async def get_region_by_game_and_puuid(self, puuid: str, game: Game = Game.LOL) -> AccountRegion:
-        if Game not in (Game.LOL, Game.TFT):
+        if game not in (Game.LOL, Game.TFT):
             raise ValueError("lol or tft")
 
         url = f"{self._base_url}/region/by-game/{game.value}/by-puuid/{puuid}"
@@ -51,7 +51,7 @@ class AccountsWrapper:
         return AccountRegion(AccountPlatform(data["region"]).region)
 
     async def get_active_shard_by_game_and_puuid(self, puuid: str, game: Game = Game.VAL) -> ActiveShardDto:
-        if Game not in (Game.VAL, Game.LOR, Game.TWO_XKO):
+        if game not in (Game.VAL, Game.LOR, Game.TWO_XKO):
             raise ValueError("val, lor or 2xko")
 
         url = f"{self._base_url}/active-shards/by-game/{game.value}/by-puuid/{puuid}"
