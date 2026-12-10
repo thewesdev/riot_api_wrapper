@@ -58,6 +58,6 @@ class MatchWrapper:
 
         return TimelineDto.model_validate(res.json())
 
-    #TODO: to implement
+    #TODO: to implement get_match_replay_by_match_id
     async def get_match_replay_by_match_id(self, match_id: str) -> ReplayDto:
         return ReplayDto()

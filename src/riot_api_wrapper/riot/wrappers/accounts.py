@@ -23,12 +23,20 @@ class AccountsWrapper:
 
         return AccountDto.model_validate(res.json())
 
+    #TODO: to implement get_esports_account_by_puuid
+    async def get_esports_account_by_puuid(self, puuid: str) -> AccountDto:
+        return AccountDto()
+
     async def get_account_by_riot_id(self, game_name: str, tag_line: str) -> AccountDto:
         url = f"{self._base_url}/accounts/by-riot-id/{game_name}/{tag_line}"
         res = await self._ctx.client.get(url, headers=self._headers)
         res.raise_for_status()
 
         return AccountDto.model_validate(res.json())
+
+    #TODO: to implement get_esports_account_by_riot_id
+    async def get_esports_account_by_riot_id(self, game_name:str, tag_line: str) -> AccountDto:
+        return AccountDto()
 
     async def get_region_by_game_and_puuid(self, puuid: str, game: Game = Game.LOL) -> AccountRegion:
         url = f"{self._base_url}/region/by-game/{game.value}/by-puuid/{puuid}"
@@ -37,3 +45,15 @@ class AccountsWrapper:
         data = res.json()
 
         return AccountRegion(AccountPlatform(data["region"]).region)
+
+    #TODO: to implement get_active_shard_by_game_and_puuid
+    async def get_active_shard_by_game_and_puuid(self, game, puuid: str):
+        pass
+
+    #TODO: to implement get_account_by_auth_token
+    async def get_account_by_auth_token(self, authorization: str) -> AccountDto:
+        return AccountDto()
+
+    #TODO: to implement get_esports_account_by_auth_token
+    async def get_esports_account_by_auth_token(self, authorization: str):
+        return AccountDto()
