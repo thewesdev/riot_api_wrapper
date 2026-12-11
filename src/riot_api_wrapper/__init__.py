@@ -64,5 +64,8 @@ async def _main() -> None:
     print(await client.challenges.get_challenge_percentiles_by_challenge_id(0))
     print(await client.challenges.get_player_info_by_puuid(account.puuid))
 
+    # status
+    print(await client.status.get_platform_data())
+
 def main() -> None:
     asyncio.run(_main())
