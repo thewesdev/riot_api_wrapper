@@ -5,5 +5,5 @@ class PlatformDataDto(DtoModel):
     id: str = ''
     name: str = ''
     locales: list[str] = []
-    maintences: list[StatusDto] = []
+    maintenances: list[StatusDto] = []
     incidents: list[StatusDto] = []
