@@ -11,6 +11,7 @@ from riot_api_wrapper.riot.wrappers.mastery import MasteryWrapper
 from riot_api_wrapper.riot.wrappers.champion import ChampionWrapper
 from riot_api_wrapper.riot.wrappers.clash import ClashWrapper
 from riot_api_wrapper.riot.wrappers.matches import MatchWrapper
+from riot_api_wrapper.riot.wrappers.spectator import SpectatorWrapper
 from riot_api_wrapper.riot.wrappers.status import StatusWrapper
 
 class RiotApi:
@@ -38,3 +39,4 @@ class RiotApi:
         self.match = MatchWrapper(self._ctx)
         self.challenges = ChallengesWrapper(self._ctx)
         self.status = StatusWrapper(self._ctx)
+        self.spectator = SpectatorWrapper(self._ctx)

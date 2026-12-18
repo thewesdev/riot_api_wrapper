@@ -67,5 +67,8 @@ async def _main() -> None:
     # status
     print(await client.status.get_platform_data())
 
+    # spectator
+    print(await client.spectator.get_current_game_info_by_puuid(account.puuid))
+
 def main() -> None:
     asyncio.run(_main())
