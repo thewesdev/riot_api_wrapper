@@ -13,6 +13,7 @@ from riot_api_wrapper.riot.wrappers.clash import ClashWrapper
 from riot_api_wrapper.riot.wrappers.matches import MatchWrapper
 from riot_api_wrapper.riot.wrappers.spectator import SpectatorWrapper
 from riot_api_wrapper.riot.wrappers.status import StatusWrapper
+from riot_api_wrapper.riot.wrappers.summoner import SummonerWrapper
 
 class RiotApi:
     _ctx: RiotApiContext
@@ -40,3 +41,4 @@ class RiotApi:
         self.challenges = ChallengesWrapper(self._ctx)
         self.status = StatusWrapper(self._ctx)
         self.spectator = SpectatorWrapper(self._ctx)
+        self.summoner = SummonerWrapper(self._ctx)
